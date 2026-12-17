@@ -1,3 +1,4 @@
+import { validBlocks } from '../../../lib/blocks';
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI, Type } from '@google/genai';
 import { withTimeout, classifyGeminiError, serializeError, ApiErrorResponse } from '@/lib/apiHelper';
@@ -172,14 +173,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const questions: RawInputQuestion[] = body.questions || [];
-    const answers: RawInputAnswerBlock[] = body.answers || [];
+    const questions: RawInputQuestion[] = body?.questions ?? [];
+    const answers: RawInputAnswerBlock[] = body?.answers ?? [];
 
-    if (!Array.isArray(questions) || questions.length === 0) {
+    if (!validBlocks(questions, answers)) {
       return NextResponse.json<ApiErrorResponse>(
         {
           success: false,
-          error: 'Invalid payload: questions array is required.',
+          error: 'Invalid payload: provide questions and text blocks with unique IDs.',
           code: 'INVALID_INPUT',
           statusCode: 400,
         },
@@ -416,8 +417,8 @@ export async function POST(req: NextRequest) {
         isAuthError: classified.isAuthError,
         isTimeout: classified.isTimeout,
         isParseError: classified.isParseError,
-        details: classified.details,
-        rawError: classified.rawError,
+
+
       },
       { status: classified.statusCode }
     );

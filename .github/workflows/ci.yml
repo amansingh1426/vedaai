@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify project
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npx --yes prettier@3.5.3 --debug-check lib/blocks.ts scripts/evaluate.mjs tests/*.mjs
+          (cd . && npm audit --audit-level=high)
+          docker build -t veda .

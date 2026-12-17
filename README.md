@@ -1,5 +1,22 @@
 # VedaAI Exam Evaluator
 
+[![CI](https://github.com/amansingh1426/vedaai/actions/workflows/ci.yml/badge.svg)](https://github.com/amansingh1426/vedaai/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Match extracted answer blocks to exam questions and review uncertain results. Use synthetic or consented documents only. The hosted model receives uploaded content. Human review is required before grading.
+
+```mermaid
+flowchart TD
+    PDF --> Pages
+    Pages --> Questions
+    Pages --> Answers
+    Questions --> Mapping
+    Answers --> Mapping
+    Mapping --> Review
+```
+
+[Verification guide](docs/verification.md) · [Model card](docs/MODEL_CARD.md)
+
+
 **VedaAI** is an intelligent, spatial document evaluation platform that automates the correlation between academic Question Papers and handwritten Student Answer Sheets. It extracts question structures, transcribes student handwriting, detects precise spatial bounding boxes, maps answers to questions (handling out-of-order, unanswered, and unmatched responses), and provides an interactive grading interface with click-to-highlight spatial overlays.
 
 - **🌐 Live Deployed Application**: [https://vedaai-app-ten.vercel.app/](https://vedaai-app-ten.vercel.app/)
@@ -114,3 +131,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 npm run build
 npm run start
 ```
+
+## License and contact
+
+[MIT](LICENSE) for original code. External models, data and media retain their own terms. [Aman Kumar Singh](https://github.com/amansingh1426) · [Report an issue](https://github.com/amansingh1426/vedaai/issues)
