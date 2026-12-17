@@ -302,8 +302,8 @@ export async function POST(req: NextRequest) {
         isAuthError: classified.isAuthError,
         isTimeout: classified.isTimeout,
         isParseError: classified.isParseError,
-        details: classified.details,
-        rawError: classified.rawError,
+
+
       },
       { status: classified.statusCode }
     );
