@@ -16,3 +16,5 @@ jobs:
           npm ci
           npm test
           npm run build
+          npx --yes prettier@3.5.3 --debug-check lib/blocks.ts scripts/evaluate.mjs tests/*.mjs
+          docker build -t veda .
